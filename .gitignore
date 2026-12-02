@@ -1,0 +1,6 @@
+data/
+.codeartsdoer/
+.security/
+__pycache__/
+.ipynb_checkpoints/
+*.zip

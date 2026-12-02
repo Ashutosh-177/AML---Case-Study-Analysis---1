@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="150" viewBox="0 0 900 150">
+  <style>
+    .box{fill:#f4f7fa;stroke:#0b3d63;stroke-width:2;rx:12}
+    .t{font:600 14px Segoe UI,Helvetica,Arial,sans-serif;fill:#0b3d63;text-anchor:middle}
+    .s{font:12px Segoe UI,Helvetica,Arial,sans-serif;fill:#444;text-anchor:middle}
+    .flow{stroke:#1b6ca8;stroke-width:3;stroke-dasharray:8 6;fill:none;animation:dash 1s linear infinite}
+    @keyframes dash{to{stroke-dashoffset:-14}}
+    .pulse{animation:pulse 4s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:1}50%{opacity:.55}}
+  </style>
+  <rect width="900" height="150" fill="#ffffff" rx="14"/>
+  <g class="pulse" style="animation-delay:0s"><rect class="box" x="15" y="35" width="190" height="80"/><text class="t" x="110" y="68">Part A · Modelling</text><text class="s" x="110" y="90">ROC/PR-AUC · 5:1 cost</text></g>
+  <g class="pulse" style="animation-delay:1s"><rect class="box" x="245" y="35" width="190" height="80"/><text class="t" x="340" y="68">Part B · Fairness</text><text class="s" x="340" y="90">DIR · Equalized Odds · Proxies</text></g>
+  <g class="pulse" style="animation-delay:2s"><rect class="box" x="475" y="35" width="190" height="80"/><text class="t" x="570" y="68">Mitigation</text><text class="s" x="570" y="90">Reweighing · Thresholds</text></g>
+  <g class="pulse" style="animation-delay:3s"><rect class="box" x="705" y="35" width="180" height="80"/><text class="t" x="795" y="68">Part C · XAI</text><text class="s" x="795" y="90">SHAP · Recourse · Notice</text></g>
+  <path class="flow" d="M205 75 H245"/><path class="flow" d="M435 75 H475"/><path class="flow" d="M665 75 H705"/>
+</svg>

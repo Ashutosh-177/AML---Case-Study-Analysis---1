@@ -1,0 +1,39 @@
+==============================================================================
+NOTICE OF ADVERSE ACTION ON YOUR CREDIT APPLICATION
+==============================================================================
+Applicant reference : 185433
+Product requested   : Revolving loans, amount 135,000
+Decision            : DECLINED
+
+Dear Applicant,
+
+Thank you for your recent application. After careful review we are unable to approve
+your request at this time. This decision was reached with the help of an automated
+credit-scoring model. The principal reasons, in order of importance, were:
+
+  1. Credit score from external credit bureau(s) is low.
+     What you can do: Maintain on-time payments on existing credit to improve your bureau score.
+  2. High utilisation of existing credit lines.
+     What you can do: Pay down existing credit balances.
+  3. Loan term structure (amount vs. instalment) indicates elevated risk.
+     What you can do: Consider adjusting the repayment term.
+
+Based on our model, an application with the following change(s) would likely have
+been approved:
+  - a longer repayment term reducing the monthly instalment to 90% of the current figure
+You are welcome to re-apply on these terms.
+
+This decision was NOT based on your sex, age, marital or family status, or the region
+in which you live. You have the right to request a statement of specific reasons and a
+human review of this decision within 60 days, and to obtain a free copy of the credit
+bureau report used. If you believe the information used was inaccurate, you may
+dispute it with the bureau.
+
+Under the Equal Credit Opportunity Act, creditors may not discriminate against credit
+applicants on the basis of race, color, religion, national origin, sex, marital status,
+age, receipt of public assistance income, or the good-faith exercise of consumer rights.
+
+Sincerely,
+Credit Decisions Team, [Lender Name]
+==============================================================================
+[internal] model=LightGBM-TE, p(default)=0.699, threshold=0.675, top SHAP reasons=['EXT_SOURCE_MEAN', 'BUREAU_UTILISATION', 'CREDIT_TERM_MONTHS']

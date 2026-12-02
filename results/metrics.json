@@ -1,0 +1,656 @@
+{
+  "default_rate": 0.08072881945686496,
+  "n_train_rows": 307511,
+  "performance": [
+    {
+      "model": "LogReg-OHE",
+      "ROC_AUC": 0.7587,
+      "PR_AUC": 0.2413,
+      "threshold": 0.685,
+      "accuracy": 0.8557,
+      "recall_default": 0.3913,
+      "precision_default": 0.2493,
+      "approval_rate": 0.8733,
+      "FN": 3022,
+      "FP": 5852,
+      "cost_per_1000": 340.8289
+    },
+    {
+      "model": "LightGBM-OHE",
+      "ROC_AUC": 0.776,
+      "PR_AUC": 0.2658,
+      "threshold": 0.665,
+      "accuracy": 0.8573,
+      "recall_default": 0.4175,
+      "precision_default": 0.2606,
+      "approval_rate": 0.8706,
+      "FN": 2892,
+      "FP": 5883,
+      "cost_per_1000": 330.7644
+    },
+    {
+      "model": "LightGBM-TE",
+      "ROC_AUC": 0.7758,
+      "PR_AUC": 0.2661,
+      "threshold": 0.675,
+      "accuracy": 0.8639,
+      "recall_default": 0.4042,
+      "precision_default": 0.2704,
+      "approval_rate": 0.8793,
+      "FN": 2958,
+      "FP": 5414,
+      "cost_per_1000": 328.5043
+    },
+    {
+      "model": "LightGBM-TE @0.5 (naive)",
+      "ROC_AUC": 0.7758,
+      "PR_AUC": 0.2661,
+      "threshold": 0.5,
+      "accuracy": 0.7367,
+      "recall_default": 0.6653,
+      "precision_default": 0.1852,
+      "approval_rate": 0.71,
+      "FN": 1662,
+      "FP": 14533,
+      "cost_per_1000": 371.4128
+    },
+    {
+      "model": "Approve everyone",
+      "ROC_AUC": NaN,
+      "PR_AUC": NaN,
+      "threshold": NaN,
+      "accuracy": 0.9193,
+      "recall_default": 0.0,
+      "precision_default": NaN,
+      "approval_rate": 1.0,
+      "FN": 4965,
+      "FP": 0,
+      "cost_per_1000": 403.6388
+    }
+  ],
+  "prod_threshold": 0.675,
+  "prod_n_trees": 547,
+  "fairness_baseline": [
+    {
+      "policy": "Baseline (all features)",
+      "attribute": "Gender",
+      "privileged": "F",
+      "worst_group": "M",
+      "min_DIR": 0.9133,
+      "TPR_gap": 0.1227,
+      "FPR_gap": 0.0635
+    },
+    {
+      "policy": "Baseline (all features)",
+      "attribute": "AgeGroup",
+      "privileged": "60+",
+      "worst_group": "<30",
+      "min_DIR": 0.8004,
+      "TPR_gap": 0.3576,
+      "FPR_gap": 0.1619
+    },
+    {
+      "policy": "Baseline (all features)",
+      "attribute": "RegionTier",
+      "privileged": "Tier 1",
+      "worst_group": "Tier 3",
+      "min_DIR": 0.8195,
+      "TPR_gap": 0.3272,
+      "FPR_gap": 0.1424
+    },
+    {
+      "policy": "Baseline (all features)",
+      "attribute": "EmploymentType",
+      "privileged": "Pensioner",
+      "worst_group": "Self-employed / non-trad.",
+      "min_DIR": 0.8548,
+      "TPR_gap": 0.2789,
+      "FPR_gap": 0.1141
+    },
+    {
+      "policy": "Baseline (all features)",
+      "attribute": "Housing",
+      "privileged": "Office apartment",
+      "worst_group": "Rented apartment",
+      "min_DIR": 0.845,
+      "TPR_gap": 0.619,
+      "FPR_gap": 0.1095
+    }
+  ],
+  "fairness_tables_baseline": {
+    "Gender": [
+      {
+        "group": "F",
+        "n": 40345,
+        "default_rate": 0.0696,
+        "approval_rate": 0.9064,
+        "TPR": 0.3509,
+        "FPR": 0.0744,
+        "default_rate_in_approved": 0.0498,
+        "DIR": 1.0,
+        "passes_4/5": true
+      },
+      {
+        "group": "M",
+        "n": 21158,
+        "default_rate": 0.102,
+        "approval_rate": 0.8278,
+        "TPR": 0.4736,
+        "FPR": 0.1379,
+        "default_rate_in_approved": 0.0649,
+        "DIR": 0.9133,
+        "passes_4/5": true
+      }
+    ],
+    "AgeGroup": [
+      {
+        "group": "30-44",
+        "n": 24664,
+        "default_rate": 0.0896,
+        "approval_rate": 0.856,
+        "TPR": 0.4462,
+        "FPR": 0.1142,
+        "default_rate_in_approved": 0.058,
+        "DIR": 0.8819,
+        "passes_4/5": true
+      },
+      {
+        "group": "45-59",
+        "n": 20778,
+        "default_rate": 0.0665,
+        "approval_rate": 0.9201,
+        "TPR": 0.3114,
+        "FPR": 0.0634,
+        "default_rate_in_approved": 0.0497,
+        "DIR": 0.9479,
+        "passes_4/5": true
+      },
+      {
+        "group": "60+",
+        "n": 7086,
+        "default_rate": 0.0481,
+        "approval_rate": 0.9706,
+        "TPR": 0.1613,
+        "FPR": 0.0227,
+        "default_rate_in_approved": 0.0416,
+        "DIR": 1.0,
+        "passes_4/5": true
+      },
+      {
+        "group": "<30",
+        "n": 8975,
+        "default_rate": 0.1151,
+        "approval_rate": 0.7769,
+        "TPR": 0.5189,
+        "FPR": 0.1846,
+        "default_rate_in_approved": 0.0713,
+        "DIR": 0.8004,
+        "passes_4/5": true
+      }
+    ],
+    "RegionTier": [
+      {
+        "group": "Tier 1",
+        "n": 6484,
+        "default_rate": 0.049,
+        "approval_rate": 0.9638,
+        "TPR": 0.1981,
+        "FPR": 0.0279,
+        "default_rate_in_approved": 0.0408,
+        "DIR": 1.0,
+        "passes_4/5": true
+      },
+      {
+        "group": "Tier 2",
+        "n": 45347,
+        "default_rate": 0.0785,
+        "approval_rate": 0.8864,
+        "TPR": 0.3857,
+        "FPR": 0.0905,
+        "default_rate_in_approved": 0.0544,
+        "DIR": 0.9197,
+        "passes_4/5": true
+      },
+      {
+        "group": "Tier 3",
+        "n": 9672,
+        "default_rate": 0.1124,
+        "approval_rate": 0.7898,
+        "TPR": 0.5253,
+        "FPR": 0.1703,
+        "default_rate_in_approved": 0.0675,
+        "DIR": 0.8195,
+        "passes_4/5": true
+      }
+    ],
+    "EmploymentType": [
+      {
+        "group": "Commercial assoc.",
+        "n": 11960,
+        "default_rate": 0.0696,
+        "approval_rate": 0.9015,
+        "TPR": 0.3433,
+        "FPR": 0.0802,
+        "default_rate_in_approved": 0.0507,
+        "DIR": 0.9396,
+        "passes_4/5": true
+      },
+      {
+        "group": "Pensioner",
+        "n": 11025,
+        "default_rate": 0.0522,
+        "approval_rate": 0.9595,
+        "TPR": 0.193,
+        "FPR": 0.0322,
+        "default_rate_in_approved": 0.0439,
+        "DIR": 1.0,
+        "passes_4/5": true
+      },
+      {
+        "group": "Salaried",
+        "n": 30738,
+        "default_rate": 0.0897,
+        "approval_rate": 0.857,
+        "TPR": 0.447,
+        "FPR": 0.1131,
+        "default_rate_in_approved": 0.0579,
+        "DIR": 0.8932,
+        "passes_4/5": true
+      },
+      {
+        "group": "Self-employed / non-trad.",
+        "n": 7780,
+        "default_rate": 0.103,
+        "approval_rate": 0.8202,
+        "TPR": 0.4719,
+        "FPR": 0.1463,
+        "default_rate_in_approved": 0.0663,
+        "DIR": 0.8548,
+        "passes_4/5": true
+      }
+    ],
+    "Housing": [
+      {
+        "group": "Co-op apartment",
+        "n": 213,
+        "default_rate": 0.0282,
+        "approval_rate": 0.8826,
+        "TPR": 0.8333,
+        "FPR": 0.0966,
+        "default_rate_in_approved": 0.0053,
+        "DIR": 0.9597,
+        "passes_4/5": true
+      },
+      {
+        "group": "Municipal apartment",
+        "n": 2227,
+        "default_rate": 0.0876,
+        "approval_rate": 0.8779,
+        "TPR": 0.3897,
+        "FPR": 0.0965,
+        "default_rate_in_approved": 0.0609,
+        "DIR": 0.9545,
+        "passes_4/5": true
+      },
+      {
+        "group": "Office apartment",
+        "n": 523,
+        "default_rate": 0.0535,
+        "approval_rate": 0.9197,
+        "TPR": 0.2143,
+        "FPR": 0.0727,
+        "default_rate_in_approved": 0.0457,
+        "DIR": 1.0,
+        "passes_4/5": true
+      },
+      {
+        "group": "Owner / house",
+        "n": 54605,
+        "default_rate": 0.0785,
+        "approval_rate": 0.8861,
+        "TPR": 0.3942,
+        "FPR": 0.09,
+        "default_rate_in_approved": 0.0537,
+        "DIR": 0.9635,
+        "passes_4/5": true
+      },
+      {
+        "group": "Rented apartment",
+        "n": 978,
+        "default_rate": 0.1247,
+        "approval_rate": 0.7771,
+        "TPR": 0.5082,
+        "FPR": 0.1822,
+        "default_rate_in_approved": 0.0789,
+        "DIR": 0.845,
+        "passes_4/5": true
+      },
+      {
+        "group": "With parents",
+        "n": 2957,
+        "default_rate": 0.1106,
+        "approval_rate": 0.7819,
+        "TPR": 0.5138,
+        "FPR": 0.1814,
+        "default_rate_in_approved": 0.0688,
+        "DIR": 0.8501,
+        "passes_4/5": true
+      }
+    ]
+  },
+  "proxy": [
+    {
+      "attribute": "Gender",
+      "target_group": "M",
+      "proxy_AUC": 0.8979,
+      "top_proxies": "OCCUPATION_TYPE, OWN_CAR_AGE, ORGANIZATION_TYPE, EXT_SOURCE_1, FLAG_OWN_CAR"
+    },
+    {
+      "attribute": "AgeGroup",
+      "target_group": "<30",
+      "proxy_AUC": 0.9618,
+      "top_proxies": "DAYS_ID_PUBLISH, YEARS_EMPLOYED, DAYS_EMPLOYED, EXT_SOURCE_1, DAYS_REGISTRATION"
+    },
+    {
+      "attribute": "RegionTier",
+      "target_group": "Tier 3",
+      "proxy_AUC": 1.0,
+      "top_proxies": "REGION_POPULATION_RELATIVE, HOUR_APPR_PROCESS_START, EXT_SOURCE_2, EXT_SOURCE_MEAN, WALLSMATERIAL_MODE"
+    }
+  ],
+  "proxy_top": {
+    "Gender": {
+      "OCCUPATION_TYPE": 0.371,
+      "OWN_CAR_AGE": 0.096,
+      "ORGANIZATION_TYPE": 0.082,
+      "EXT_SOURCE_1": 0.066,
+      "FLAG_OWN_CAR": 0.045
+    },
+    "AgeGroup": {
+      "DAYS_ID_PUBLISH": 0.284,
+      "YEARS_EMPLOYED": 0.096,
+      "DAYS_EMPLOYED": 0.082,
+      "EXT_SOURCE_1": 0.075,
+      "DAYS_REGISTRATION": 0.066
+    },
+    "RegionTier": {
+      "REGION_POPULATION_RELATIVE": 0.914,
+      "HOUR_APPR_PROCESS_START": 0.034,
+      "EXT_SOURCE_2": 0.023,
+      "EXT_SOURCE_MEAN": 0.005,
+      "WALLSMATERIAL_MODE": 0.002
+    }
+  },
+  "cramers_v": {
+    "NAME_HOUSING_TYPE": {
+      "vs Gender": 0.047,
+      "vs RegionTier": 0.087,
+      "vs AgeGroup": 0.149,
+      "vs TARGET": 0.037
+    },
+    "OCCUPATION_TYPE": {
+      "vs Gender": 0.359,
+      "vs RegionTier": 0.048,
+      "vs AgeGroup": 0.286,
+      "vs TARGET": 0.08
+    },
+    "ORGANIZATION_TYPE": {
+      "vs Gender": 0.239,
+      "vs RegionTier": 0.094,
+      "vs AgeGroup": 0.401,
+      "vs TARGET": 0.072
+    },
+    "NAME_INCOME_TYPE": {
+      "vs Gender": 0.12,
+      "vs RegionTier": 0.135,
+      "vs AgeGroup": 0.388,
+      "vs TARGET": 0.064
+    },
+    "NAME_FAMILY_STATUS": {
+      "vs Gender": 0.118,
+      "vs RegionTier": 0.023,
+      "vs AgeGroup": 0.21,
+      "vs TARGET": 0.041
+    },
+    "NAME_EDUCATION_TYPE": {
+      "vs Gender": 0.019,
+      "vs RegionTier": 0.072,
+      "vs AgeGroup": 0.122,
+      "vs TARGET": 0.058
+    },
+    "FLAG_OWN_CAR": {
+      "vs Gender": 0.346,
+      "vs RegionTier": 0.024,
+      "vs AgeGroup": 0.146,
+      "vs TARGET": 0.022
+    }
+  },
+  "unaware_perf": {
+    "model": "Unaware",
+    "ROC_AUC": 0.7720994572463931,
+    "PR_AUC": 0.26214260116828375,
+    "threshold": 0.6950000000000001,
+    "accuracy": 0.8717135749475635,
+    "recall_default": 0.364551863041289,
+    "precision_default": 0.2765469824293354,
+    "approval_rate": 0.8935824268734859,
+    "FN": 3155,
+    "FP": 4735,
+    "cost_per_1000": 333.4796676584882
+  },
+  "unaware_vs_baseline": [
+    {
+      "attribute": "Gender",
+      "worst_group_baseline": "M",
+      "min_DIR_baseline": 0.9133,
+      "min_DIR_unaware": 0.9351,
+      "FPR_gap_baseline": 0.0635,
+      "FPR_gap_unaware": 0.0458
+    },
+    {
+      "attribute": "AgeGroup",
+      "worst_group_baseline": "<30",
+      "min_DIR_baseline": 0.8004,
+      "min_DIR_unaware": 0.7909,
+      "FPR_gap_baseline": 0.1619,
+      "FPR_gap_unaware": 0.1708
+    },
+    {
+      "attribute": "RegionTier",
+      "worst_group_baseline": "Tier 3",
+      "min_DIR_baseline": 0.8195,
+      "min_DIR_unaware": 0.8559,
+      "FPR_gap_baseline": 0.1424,
+      "FPR_gap_unaware": 0.1105
+    },
+    {
+      "attribute": "EmploymentType",
+      "worst_group_baseline": "Self-employed / non-trad.",
+      "min_DIR_baseline": 0.8548,
+      "min_DIR_unaware": 0.8709,
+      "FPR_gap_baseline": 0.1141,
+      "FPR_gap_unaware": 0.1011
+    },
+    {
+      "attribute": "Housing",
+      "worst_group_baseline": "Rented apartment",
+      "min_DIR_baseline": 0.845,
+      "min_DIR_unaware": 0.8572,
+      "FPR_gap_baseline": 0.1095,
+      "FPR_gap_unaware": 0.1055
+    }
+  ],
+  "focus_attribute": "AgeGroup",
+  "mitigation": [
+    {
+      "policy": "Baseline",
+      "cost_per_1000": 328.5043,
+      "min_DIR": 0.8004,
+      "FPR_gap": 0.1619,
+      "TPR_gap": 0.3576,
+      "approval_rate": 0.8793,
+      "defaults_approved": 2958,
+      "cost_increase_%": 0.0
+    },
+    {
+      "policy": "Unaware",
+      "cost_per_1000": 333.4797,
+      "min_DIR": 0.7909,
+      "FPR_gap": 0.1708,
+      "TPR_gap": 0.3848,
+      "approval_rate": 0.8936,
+      "defaults_approved": 3155,
+      "cost_increase_%": 1.5146
+    },
+    {
+      "policy": "Reweighing",
+      "cost_per_1000": 332.9594,
+      "min_DIR": 0.9216,
+      "FPR_gap": 0.0551,
+      "TPR_gap": 0.1547,
+      "approval_rate": 0.8763,
+      "defaults_approved": 2973,
+      "cost_increase_%": 1.3562
+    },
+    {
+      "policy": "Group thresholds (d=0.81)",
+      "cost_per_1000": 328.2767,
+      "min_DIR": 0.8275,
+      "FPR_gap": 0.1368,
+      "TPR_gap": 0.3218,
+      "approval_rate": 0.8832,
+      "defaults_approved": 2995,
+      "cost_increase_%": -0.0693
+    }
+  ],
+  "fair_group_thresholds": {
+    "<30": 0.6949,
+    "30-44": 0.675,
+    "60+": 0.675,
+    "45-59": 0.675
+  },
+  "reweighing_perf": {
+    "model": "Reweighing",
+    "ROC_AUC": 0.7714559167702518,
+    "PR_AUC": 0.26091019572684104,
+    "threshold": 0.66,
+    "accuracy": 0.8603970538022535,
+    "recall_default": 0.4012084592145015,
+    "precision_default": 0.26193293885601576,
+    "approval_rate": 0.8763474952441345,
+    "FN": 2973,
+    "FP": 5613,
+    "cost_per_1000": 332.95936783571534
+  },
+  "fairness_after": [
+    {
+      "attribute": "Gender",
+      "min_DIR_before": 0.9133,
+      "FPR_gap_before": 0.0635,
+      "min_DIR_after": 0.917,
+      "FPR_gap_after": 0.0605
+    },
+    {
+      "attribute": "AgeGroup",
+      "min_DIR_before": 0.8004,
+      "FPR_gap_before": 0.1619,
+      "min_DIR_after": 0.8275,
+      "FPR_gap_after": 0.1368
+    },
+    {
+      "attribute": "RegionTier",
+      "min_DIR_before": 0.8195,
+      "FPR_gap_before": 0.1424,
+      "min_DIR_after": 0.823,
+      "FPR_gap_after": 0.1393
+    },
+    {
+      "attribute": "EmploymentType",
+      "min_DIR_before": 0.8548,
+      "FPR_gap_before": 0.1141,
+      "min_DIR_after": 0.8607,
+      "FPR_gap_after": 0.1089
+    },
+    {
+      "attribute": "Housing",
+      "min_DIR_before": 0.845,
+      "FPR_gap_before": 0.1095,
+      "min_DIR_after": 0.8503,
+      "FPR_gap_after": 0.1054
+    }
+  ],
+  "shap_top15": {
+    "EXT_SOURCE_MEAN": 0.408,
+    "CREDIT_TERM_MONTHS": 0.1574,
+    "GOODS_CREDIT_RATIO": 0.1199,
+    "EXT_SOURCE_3": 0.1045,
+    "OWN_CAR_AGE": 0.1014,
+    "CODE_GENDER": 0.0998,
+    "NAME_EDUCATION_TYPE": 0.0856,
+    "BUREAU_UTILISATION": 0.0777,
+    "EXT_SOURCE_PROD": 0.074,
+    "ORGANIZATION_TYPE": 0.0729,
+    "AMT_ANNUITY": 0.0716,
+    "AMT_GOODS_PRICE": 0.0692,
+    "BUREAU_N_ACTIVE": 0.0691,
+    "EXT_SOURCE_2": 0.0673,
+    "DAYS_EMPLOYED": 0.0669
+  },
+  "shap_sensitive_share": {
+    "AGE_YEARS": 0.0122,
+    "CODE_GENDER": 0.0321,
+    "DAYS_BIRTH": 0.0117,
+    "REGION_RATING_CLIENT": 0.0028,
+    "REGION_RATING_CLIENT_W_CITY": 0.0093
+  },
+  "counterfactual_summary": [
+    {
+      "risk_band": "borderline",
+      "n": 10,
+      "flip_rate": 1.0,
+      "median_loan_factor": 1.0,
+      "median_change_cost": 0.05,
+      "median_loan_only_factor": 0.9
+    },
+    {
+      "risk_band": "median-rejected",
+      "n": 10,
+      "flip_rate": 0.9,
+      "median_loan_factor": 0.9,
+      "median_change_cost": 0.15,
+      "median_loan_only_factor": 0.35
+    },
+    {
+      "risk_band": "highest-risk",
+      "n": 10,
+      "flip_rate": 0.0,
+      "median_loan_factor": NaN,
+      "median_change_cost": NaN,
+      "median_loan_only_factor": NaN
+    }
+  ],
+  "notice_reasons": [
+    [
+      "EXT_SOURCE_MEAN",
+      0.5422,
+      "Credit score from external credit bureau(s) is low"
+    ],
+    [
+      "BUREAU_UTILISATION",
+      0.1446,
+      "High utilisation of existing credit lines"
+    ],
+    [
+      "CREDIT_TERM_MONTHS",
+      0.0893,
+      "Loan term structure (amount vs. instalment) indicates elevated risk"
+    ]
+  ],
+  "live_min_DIR": {
+    "Gender": 0.9079,
+    "AgeGroup": 0.7888,
+    "RegionTier": 0.8253,
+    "EmploymentType": 0.8731,
+    "Housing": 0.8332
+  }
+}
