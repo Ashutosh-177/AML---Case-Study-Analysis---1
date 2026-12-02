@@ -1,6 +1,7 @@
 ---
 title: "Algorithmic Fairness & Risk Audit of the Automated Credit-Approval Pipeline"
 subtitle: "Executive report to the Board of Directors, Home Credit Default Risk data"
+author: "Ashutosh Kumar Singh  ·  Enrollment No. 92301733016  ·  Advance Machine Learning (AML)"
 ---
 
 ## 1. Executive summary
