@@ -2,6 +2,13 @@
 # # Algorithmic Fairness & Risk Assessment in High-Stakes Lending
 # ## Home Credit Default Risk: Baseline Modelling, Fairness Audit & Explainable AI
 #
+# | | |
+# |---|---|
+# | **Name** | Ashutosh Kumar Singh |
+# | **Enrollment No.** | 92301733016 |
+# | **Subject** | Advance Machine Learning (AML) |
+# | **Assignment** | Case Study Analysis 1 |
+#
 # **Role:** ML Ethics & Risk Consultant auditing an automated credit-approval pipeline.
 #
 # **Structure**
